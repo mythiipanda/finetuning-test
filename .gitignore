@@ -1,0 +1,4 @@
+data/
+qwen3-4b-diplomacy-lora-merged/
+*.gguf
+venv/

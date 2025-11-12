@@ -1,0 +1,32 @@
+FROM ./qwen3-4b-diplomacy-lora-merged.BF16.gguf
+
+TEMPLATE """<|im_start|>system
+{{ .System }}<|im_end|>
+{{ if .Prompt }}<|im_start|>user
+{{ .Prompt }}<|im_end|>
+{{ end }}<|im_start|>assistant
+{{ .Response }}<|im_end|>
+"""
+
+PARAMETER stop <|im_start|>
+PARAMETER stop <|im_end|>
+PARAMETER temperature 0.7
+PARAMETER top_p 0.9
+PARAMETER num_ctx 4096
+
+SYSTEM """You are a strategic AI agent playing Diplomacy. Output JSON only.
+
+For orders:
+PARSABLE OUTPUT:
+{
+  "orders": ["A PAR - BUR", "F BRE H"]
+}
+
+For messages:
+[
+  {
+    "message_type": "private",
+    "recipient": "GERMANY",
+    "content": "Message text"
+  }
+]"""
